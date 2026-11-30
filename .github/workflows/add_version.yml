@@ -1,6 +1,8 @@
 name: Add versions
 
 on:
+  push:
+    branches: [tmp-ci-run]
   workflow_dispatch: {}
   schedule:
     # Every N hours
@@ -60,3 +62,31 @@ jobs:
           title: ${{ env.pr_name }}
           commit-message: ${{ env.pr_name }}
           token: ${{ steps.generate-token.outputs.token }}
+
+  # TMP probe: the steps of add_cpython up to the release check, with the same
+  # token and the same checkout. Creates nothing, no secret is used.
+  tmp_probe_add_cpython:
+    runs-on: ubuntu-slim
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - name: TMP no credential is left in the git config
+        run: |
+          if git config --show-origin --get-regexp 'extraheader|includeif'; then exit 1; fi
+          if ls "$RUNNER_TEMP" | grep git-credentials; then exit 1; fi
+          echo "no stored credential"
+      - uses: actions/setup-python@v7.1.0
+        with:
+          python-version: 3
+          cache: 'pip'
+          cache-dependency-path: plugins/python-build/scripts/requirements.txt
+      - run: pip install -r plugins/python-build/scripts/requirements.txt
+      - name: check for a release
+        run: |
+          python plugins/python-build/scripts/add_cpython.py --verbose >added_versions.lst && rc=$? || rc=$?
+          #0 means new version found, 1 not found, 2 another error
+          [[ $rc -gt 1 ]] && false
+          echo "rc=$rc" >> $GITHUB_ENV
+          cat added_versions.lst
+          git status --short
