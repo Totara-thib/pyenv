@@ -7,8 +7,9 @@ on:
     - cron: '25 */4 * * *'
 
 permissions:
-  contents: write
-  pull-requests: write
+  # The pull request is created with the pyenv-bot app token (see below),
+  # this token only has to fetch the code.
+  contents: read
 
 jobs:
   add_cpython:
