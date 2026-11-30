@@ -22,7 +22,7 @@ jobs:
           - macos-26
     runs-on: ${{ matrix.os }}
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7.0.1
         with:
           persist-credentials: false
       - name: Install prerequisites
@@ -41,7 +41,7 @@ jobs:
   pyenv_tests_docker:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7.0.1
         with:
           persist-credentials: false
       - run: |
@@ -52,7 +52,7 @@ jobs:
     # TODO: switch to ubuntu-latest after Nov 19 2026, when it finishes migrating to 26.04.
     runs-on: ubuntu-26.04
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7.0.1
         with:
           persist-credentials: false
       - run: make check-whitespace

@@ -27,7 +27,7 @@ jobs:
     outputs:
       os: ${{ steps.detect.outputs.os }}
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7.0.1
         with:
           persist-credentials: false
       - run: git fetch origin "$GITHUB_BASE_REF"
@@ -58,7 +58,7 @@ jobs:
           - "3.15"
     runs-on: ${{ matrix.os }}
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7.0.1
         with:
           persist-credentials: false
       - uses: ./.github/actions/build-python
