@@ -27,6 +27,8 @@ jobs:
       VERSION: ${{ inputs.version }}
     steps:
       - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
       - name: Install Ubuntu build prerequisites
         if: runner.os == 'Linux'
         run: ./bin/pyenv install-prerequisites
@@ -65,6 +67,7 @@ jobs:
           repository: pyenv/pyenv.github.io
           token: ${{ steps.generate-token.outputs.token }}
           path: site
+          persist-credentials: false
       - name: Update downloads
         run: |
           mkdir -p site/pythons/binaries
